@@ -19,7 +19,6 @@ export type page_t = {
 export const sections: section_t[] = [
     { slug: 'sigma', title: 'SIGMA', description: 'Getting started, licensing, billing, downloads and account linking.' },
     { slug: 'sigma-aid', title: 'sigma-aid', description: 'The sigma-aid daemon.' },
-    { slug: 'sigma-ide', title: 'sigma-ide', description: 'The sigma-ide editor.' },
 ]
 
 const raw_pages = import.meta.glob<string>('/content/**/*.md', {

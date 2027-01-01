@@ -13,7 +13,6 @@ It is not an unauthenticated localhost HTTP server: clients connect over the Uni
 ```mermaid
 flowchart TB
     subgraph Clients["Multi-Protocol Client Surface"]
-        IDE["sigma-ide<br/>(Desktop & Browser Workbench)"]
         ACP["sigma-acp<br/>(Neovim, Emacs, Zed — ACP v1)"]
         SDK["Language Clients<br/>(Python & Julia)"]
     end
@@ -35,7 +34,6 @@ flowchart TB
         WSD["sigma-wsd<br/>(Remote Linux Host over SSH stdio)"]
     end
 
-    IDE --> SOCK
     ACP --> SOCK
     SDK --> SOCK
     SOCK --> ROUTER
@@ -46,7 +44,6 @@ flowchart TB
     MEM --> DB
     SCHED --> ROUTER
     ROUTER --> PROV
-    IDE -. "SSH stdio" .-> WSD
 ```
 
 ## 1. Multi-Provider LLM Routing and Model Orchestration
@@ -189,7 +186,6 @@ Scheduled jobs run under the creating caller's identity and permissions by defau
 
 | Client / Adapter | Transport & Protocol | Primary Use Case |
 |---|---|---|
-| **[sigma-ide](/sigma-ide/)** | `AF_UNIX` binary multiplexed IPC (`/run/sigma-aid/sigma-aid.sock`) | Full desktop and browser AI IDE with Agent Activity tree, Working Tree diffing, Commit Graph, and live quota status bar. |
 | **[sigma-acp](/sigma-aid/sigma-acp/)** | `stdio` JSON-RPC 2.0 (ACP v1 `schema-v1.23.0`) ↔ `AF_UNIX` socket | Connects **Neovim**, **Emacs**, and **Zed** with streaming tokens, dynamic model switching, editor-hosted `acp__*` MCP tools, and plain-text Markdown rendering. |
 | **[sigma-wsd](/sigma-aid/sigma-wsd/)** | Encrypted `ssh` `stdio` pipe (8-byte multiplexed binary frames) | Zero-port remote Linux workspace agent (~3 MB RSS) providing `openat2`-confined file I/O, atomic writes, and recursive `inotify` watching. |
 | **Browser Automation (`chrome-devtools`)** | Chrome DevTools Protocol (CDP) via MCP bridge | Headless or visible browser control: accessibility tree snapshots, DOM interaction, network/console inspection, performance traces, and Lighthouse audits. |
@@ -206,7 +202,7 @@ Scheduled jobs run under the creating caller's identity and permissions by defau
 | **Kernel Peer Authentication (`SO_PEERCRED`)** | Every client connection on `/run/sigma-aid/sigma-aid.sock` is verified against the Linux kernel's peer credentials (`uid`/`gid`) against `main.allow_uids` and `main.admin_uids` before any frame is processed. |
 | **Per-Role Tool Grants & Workspace Confinement** | Read, write, subprocess (`exec`), and git authority are separate configuration grants. File paths are resolved relative to the workspace root using descriptor-relative checks (`openat2` / `O_NOFOLLOW`) to block symlink and `../` traversal escapes. |
 | **Interactive Operator Gating (`approve_action` / `ask_user`)** | High-blast-radius operations—such as `gh_pr_create`, `gh_pr_merge`, `git_reset`, rebases, branch deletions, or worktree removals—pause the turn for explicit user confirmation. A timeout or unanswered prompt always resolves to **declined**, never consent. |
-| **Sanitized Subprocess & Secret Hygiene** | Child processes run with a sanitized environment, credential stores (`secrets.conf`) are locked to `0600` under the service account, `.env` and secret files are excluded from commits, and wire frame buffers enforce strict byte and concurrency caps. See **[Security & User Isolation](/sigma-aid/security/)** for the complete threat matrix and `systemd`/ACL/egress hardening guide. |
+| **Sanitized Subprocess & Secret Hygiene** | Child processes run with a sanitized environment, credential stores (`secrets.conf`) are locked to `0600` under the service account, `.env` and secret files are excluded from commits, and wire frame buffers enforce strict byte and concurrency caps. |
 
 ---
 
@@ -220,6 +216,5 @@ Scheduled jobs run under the creating caller's identity and permissions by defau
 | **[Tools, MCP and skills](/sigma-aid/tools-mcp-skills/)** | Native tool permissions, external MCP servers, and operator-approved Agent Skills. |
 | **[sigma-wsd](/sigma-aid/sigma-wsd/)** | Architecture and wire protocol of the C++23 remote workspace daemon over SSH `stdio`. |
 | **[sigma-acp](/sigma-aid/sigma-acp/)** | Architecture and protocol lifecycle of the Agent Client Protocol adapter for Neovim, Emacs, and Zed. |
-| **[Security & User Isolation](/sigma-aid/security/)** | Threat matrix for dedicated system user (`ai`) vs. developer UID, lateral workspace poisoning, and `systemd`/ACL/egress hardening. |
-| **[Clients](/sigma-aid/clients/)** | Connecting `sigma-ide`, Python, and Julia to `/run/sigma-aid/sigma-aid.sock`. |
+| **[Clients](/sigma-aid/clients/)** | Connecting Python and Julia to `/run/sigma-aid/sigma-aid.sock`. |
 | **[Licensing](/sigma-aid/licensing/)** | Licence file locations and terms. |

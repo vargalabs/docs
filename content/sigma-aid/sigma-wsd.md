@@ -6,19 +6,19 @@ summary: Minimal C++23 remote workspace agent over SSH stdio with multiplexed bi
 
 # sigma-wsd
 
-`sigma-wsd` (Workspace Daemon) is a minimal, high-performance remote workspace agent written in C++23. It ships with the `sigma-aid` Linux system package (`/usr/bin/sigma-wsd`) and runs on a remote Linux development host so the local desktop IDE (`sigma-ide`) can browse, read, atomically write, and watch remote workspaces over a single SSH connection—without opening TCP ports or installing a runtime bundle into the user's home directory.
+`sigma-wsd` (Workspace Daemon) is a minimal, high-performance remote workspace agent written in C++23. It ships with the `sigma-aid` Linux system package (`/usr/bin/sigma-wsd`) and runs on a remote Linux development host so a local desktop client can browse, read, atomically write, and watch remote workspaces over a single SSH connection—without opening TCP ports or installing a runtime bundle into the user's home directory.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor User as Local Developer
-    participant IDE as sigma-ide (Local Desktop)
+    participant IDE as Client (Local Desktop)
     participant SSH as ssh client
     participant WSD as sigma-wsd (Remote Linux Host)
     participant FS as Remote Filesystem
 
-    User->>IDE: Open Remote Project (ssh://gauss/work)
-    IDE->>SSH: Run: ssh gauss sigma-wsd --stdio --root /work
+    User->>IDE: Open Remote Project (ssh://my-server/work)
+    IDE->>SSH: Run: ssh my-server sigma-wsd --stdio --root /work
     SSH->>WSD: Spawns process connected via stdin/stdout
 
     rect rgb(17, 36, 48)
@@ -61,7 +61,7 @@ Unlike remote editor architectures that download a Node.js server bundle into `~
 
 ### Pure stdio transport (zero open ports)
 
-`sigma-wsd` never opens a TCP listening port, network socket, or background root daemon on the remote server. When you open a remote workspace in `sigma-ide`, the local desktop client connects over standard SSH and spawns `sigma-wsd` directly:
+`sigma-wsd` never opens a TCP listening port, network socket, or background root daemon on the remote server. When you open a remote workspace, the local desktop client connects over standard SSH and spawns `sigma-wsd` directly:
 
 ```bash
 ssh <host> sigma-wsd --stdio --root <workspace-dir>
@@ -139,7 +139,7 @@ Channel `2` streams real-time filesystem notifications powered by Linux `inotify
    { "op": "watch", "path": "src", "recursive": true }
    ```
 2. **Bidirectional descriptor tracking:** `sigma-wsd` registers `inotify` descriptors across the directory tree and maintains a bidirectional map between watch descriptors (`wd`) and relative workspace paths, automatically attaching or pruning watches when subdirectories are created, renamed, or deleted.
-3. **Live change events:** When a build, test run, or git checkout modifies the tree, `sigma-wsd` streams structured change notifications back to `sigma-ide`:
+3. **Live change events:** When a build, test run, or git checkout modifies the tree, `sigma-wsd` streams structured change notifications back to the client:
    ```json
    {
      "op": "change",
