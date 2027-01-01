@@ -32,7 +32,7 @@ with Client("/run/sigma-aid/sigma-aid.sock") as ai:
 
 The `connection` value is the connection name from your configuration, not the vendor name. A key filed under `openai` when the connection is called `codex` is stored against a connection that does not exist.
 
-The sigma-ide editor and the setup wizard write credentials through the same path.
+The setup wizard writes credentials through the same path.
 
 ## OAuth subscriptions
 

@@ -42,13 +42,7 @@ const short_tags_by_route: Record<string, string> = {
     '/sigma-aid/configuration/': 'CONFIGURATION',
     '/sigma-aid/sigma-wsd/': 'SIGMA-WSD',
     '/sigma-aid/sigma-acp/': 'SIGMA-ACP',
-    '/sigma-aid/security/': 'SECURITY',
     '/sigma-aid/licensing/': 'LICENSING',
-    '/sigma-ide/': 'OVERVIEW',
-    '/sigma-ide/install-and-run/': 'INSTALL',
-    '/sigma-ide/features/': 'WORKSPACE',
-    '/sigma-ide/connecting-to-sigma-aid/': 'CONNECTION',
-    '/sigma-ide/deployment/': 'DEPLOYMENT',
     '/sigma/': 'OVERVIEW',
     '/sigma/getting-started/': 'GETTING STARTED',
     '/sigma/licensing/': 'LICENSING',
@@ -565,9 +559,9 @@ export function DocStructuredView({ section, page }: { section: section_t; page:
                     <div className="ui-section-header">
                         <span className="ui-eyebrow">Product family documentation</span>
                         <h2 id="other-sections-heading" className="ui-heading">Switch documentation area.</h2>
-                        <p className="ui-body">Move between the daemon, the editor, account and licensing guides, or return to the evaluation lenses on the main page.</p>
+                        <p className="ui-body">Move between the daemon, account and licensing guides, or return to the evaluation lenses on the main page.</p>
                     </div>
-                    <div className="ui-grid docs-product-grid" style={{ ['--grid-cols-md' as string]: 3 }}>
+                    <div className="ui-grid docs-product-grid" style={{ ['--grid-cols-md' as string]: 2 }}>
                         {sections.map((sec_item) => {
                             const is_active_section = sec_item.slug === section.slug
                             return (

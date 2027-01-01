@@ -29,7 +29,7 @@ type perspective_detail_t = {
     question: string
     body: string[]
     controls_badge: string
-    proof: {
+    proof?: {
         label: string
         href: string
     }
@@ -47,14 +47,10 @@ const perspectives: Record<perspective_key_t, perspective_detail_t> = {
         question: "What to do when you can't trust the result?",
         body: [
             'You ask for a small fix. The agent fixes it, rewrites the function you asked it to leave alone, and announces that the tests pass without running them. You were hoping to be at lunch by now.',
-            'sigma-aid refuses file edits unless the session has already read the file and verified it has not changed on disk, then writes updates by atomic rename. Every tool call, delegation, and exit status is recorded to an append-only session tape that you can inspect in sigma-ide alongside the working-tree diff.',
+            'sigma-aid refuses file edits unless the session has already read the file and verified it has not changed on disk, then writes updates by atomic rename. Every tool call, delegation, and exit status is recorded to an append-only session tape.',
             'The tape and file gates stop blind overwrites and show exactly what ran. Your compiler, test suite, and review still decide whether the fix is right.',
         ],
         controls_badge: 'INSPECT THE RECORDED RUN BEFORE YOU MERGE',
-        proof: {
-            label: 'See what Agent Activity records',
-            href: '/sigma-ide/features/',
-        },
     },
     control: {
         tag: '02 // CONTROL',
@@ -83,7 +79,7 @@ const perspectives: Record<perspective_key_t, perspective_detail_t> = {
         question: 'How do I see what a task is spending, and which limits stop a runaway turn?',
         body: [
             'When an agent gets stuck on a failing compiler error, each retry sends the growing transcript back to the provider. By the time it gives up, you have paid for twenty variations of the same mistake and still have a broken build.',
-            'sigma-aid enforces per-turn output token caps, delegation-tree token budgets, nano-USD spend limits, and recursion depth caps in the daemon, while ordering static instructions ahead of dynamic context so repeated turns hit provider prompt caches. In sigma-ide, the status bar tracks live token deltas, context-window fill, and remaining subscription quotas as the turn runs.',
+            'sigma-aid enforces per-turn output token caps, delegation-tree token budgets, nano-USD spend limits, and recursion depth caps in the daemon, while ordering static instructions ahead of dynamic context so repeated turns hit provider prompt caches.',
             'Metered caps rely on configured per-million-token model rates, and an unpriced metered model is refused when a money budget is active rather than allowed to spend silently.',
         ],
         controls_badge: 'BOUND DELEGATION DEPTH AND TURN BUDGETS',
@@ -101,14 +97,9 @@ const perspectives: Record<perspective_key_t, perspective_detail_t> = {
         question: 'Can we review and change this code safely after the chat is over?',
         body: [
             'Generating five hundred lines takes less than a minute. Explaining during an incident why a dependency changed or why an edge case disappeared takes considerably longer.',
-            'sigma-ide keeps Git inspection next to the conversation: a Working Tree view for staging and amending, a multi-branch Commit Graph with file diffs, and /diff and /review commands that check the current worktree before anything is committed.',
-            'Keeping the diff beside the prompt makes the review faster, but your team still owns every line that lands on the branch.',
+            'Your team still owns every line that lands on the branch.',
         ],
-        controls_badge: 'REVIEW DIFFS AND COMMIT HISTORY IN WORKSPACE',
-        proof: {
-            label: 'Read about the source control views',
-            href: '/sigma-ide/features/',
-        },
+        controls_badge: 'REVIEW DIFFS AND COMMIT HISTORY',
     },
     continuity: {
         tag: '05 // CONTINUITY',
@@ -119,14 +110,10 @@ const perspectives: Record<perspective_key_t, perspective_detail_t> = {
         question: 'Can I resume tomorrow, or hand work to a colleague, without starting over?',
         body: [
             'Closing an editor tab usually turns an afternoon of debugging into a cold start the next morning. The commit shows what changed, while the dead ends and the reason for the fix stay buried in a lost chat window.',
-            'sigma-aid persists the session tape in SQLite or Redis and extracts verified long-term memories across sessions. Reopening a session in sigma-ide replays the transcript and tool activity from the daemon store rather than keeping state in the browser tab.',
+            'sigma-aid persists the session tape in SQLite or Redis and extracts verified long-term memories across sessions.',
             'Session replay and long-term memory recover what the agent tried and learned, while architectural decisions still belong in your repository.',
         ],
         controls_badge: 'REPLAY SESSIONS AND RETAIN VERIFIED MEMORY',
-        proof: {
-            label: 'Read about sessions',
-            href: '/sigma-ide/features/',
-        },
     },
 }
 
@@ -143,7 +130,7 @@ const journeys: journey_t[] = [
     {
         eyebrow: 'The exposure',
         title: 'Review the architecture',
-        body: 'Examine the daemon architecture and how the editor connects before deciding what work to delegate.',
+        body: 'Examine the daemon architecture and how clients connect before deciding what work to delegate.',
         href: '#solutions',
         cue: 'From exposure to control',
         icon: ShieldAlert,
@@ -151,7 +138,7 @@ const journeys: journey_t[] = [
     {
         eyebrow: 'The solution',
         title: 'Explore the workspace',
-        body: 'Read about the sigma-aid daemon and its connected sigma-ide development environment.',
+        body: 'Read about the sigma-aid daemon.',
         href: '#products',
         cue: 'Meet the documented products',
         icon: Cpu,
@@ -182,12 +169,6 @@ const available_products: product_t[] = [
         status: 'Documentation available',
     },
     {
-        title: 'sigma-ide editor',
-        body: 'A Theia-based development environment that connects to the sigma-aid daemon.',
-        href: '/sigma-ide/',
-        status: 'Documentation available',
-    },
-    {
         title: 'SIGMA account and licences',
         body: 'Getting started, account linking, billing and licence documentation.',
         href: '/sigma/',
@@ -205,7 +186,7 @@ const family_areas: Record<family_area_t, family_area_detail_t> = {
     ai: {
         title: 'Build with AI',
         status: 'Available now',
-        body: 'Explore the documented sigma-aid daemon, its model-provider configuration and the connected sigma-ide workspace.',
+        body: 'Explore the documented sigma-aid daemon and its model-provider configuration.',
         href: '#products',
     },
     access: {
@@ -405,11 +386,13 @@ export function HomePage() {
                                 {current_perspective.body.map((paragraph) => (
                                     <p key={paragraph}>{paragraph}</p>
                                 ))}
-                                <p>
-                                    <Link className="docs-card-action" to={current_perspective.proof.href}>
-                                        {current_perspective.proof.label} <ArrowRight aria-hidden="true" size={16} />
-                                    </Link>
-                                </p>
+                                {current_perspective.proof && (
+                                    <p>
+                                        <Link className="docs-card-action" to={current_perspective.proof.href}>
+                                            {current_perspective.proof.label} <ArrowRight aria-hidden="true" size={16} />
+                                        </Link>
+                                    </p>
+                                )}
                             </div>
                             <div className="docs-hero-controls-badge">
                                 <code>{current_perspective.controls_badge}</code>
@@ -428,7 +411,7 @@ export function HomePage() {
                 <div className="ui-section-header">
                     <span className="ui-eyebrow">Evaluate VargaLABS</span>
                     <h2 id="start-heading" className="ui-heading">Bring these questions to the workspace.</h2>
-                    <p className="ui-body">sigma-aid is a daemon that runs on your machine. It routes requests to the AI providers you configure, runs tools for the model and keeps sessions and memory in the storage you configure. sigma-ide is a Theia-based editor that connects to the daemon over a Unix domain socket. Read how they fit together, then check the documented limits against the work you want to delegate.</p>
+                    <p className="ui-body">sigma-aid is a daemon that runs on your machine. It routes requests to the AI providers you configure, runs tools for the model and keeps sessions and memory in the storage you configure. Read how it works, then check the documented limits against the work you want to delegate.</p>
                 </div>
                 <div className="ui-grid docs-journey-grid" style={{ ['--grid-cols-md' as string]: 2, ['--grid-cols-lg' as string]: 4 }}>
                     {journeys.map((journey, index) => {
@@ -454,7 +437,7 @@ export function HomePage() {
                     <h2 id="products-heading" className="ui-heading">Build with AI.</h2>
                     <p className="ui-body">Start with the documented parts of the family. Each page links to technical details rather than hiding them.</p>
                 </div>
-                <div className="ui-grid docs-product-grid" style={{ ['--grid-cols-md' as string]: 3 }}>
+                <div className="ui-grid docs-product-grid" style={{ ['--grid-cols-md' as string]: 2 }}>
                     {available_products.map((product) => (
                         <Link key={product.title} to={product.href} className="ui-surface ui-surface-body docs-product-card">
                             <span className="ui-badge">{product.status}</span>
@@ -481,11 +464,6 @@ export function HomePage() {
                             <h3 className="ui-subheading">AI with visible operating boundaries</h3>
                             <p className="ui-body">Start with the daemon architecture, providers, clients and storage.</p>
                         </Link>
-                        <Link to="/sigma-ide/" className="ui-surface ui-surface-body docs-solution-link">
-                            <span className="ui-eyebrow">Engineering workflow</span>
-                            <h3 className="ui-subheading">AI in the development workspace</h3>
-                            <p className="ui-body">See how the editor and daemon connect through a local socket boundary.</p>
-                        </Link>
                     </div>
                 </div>
             </section>
@@ -496,7 +474,7 @@ export function HomePage() {
                     <h2 id="verify-heading" className="ui-heading">Inspect the foundation before you adopt it.</h2>
                     <p className="ui-body">Read the architecture and operating model. Product limits belong next to the claims they qualify.</p>
                 </div>
-                <div className="ui-grid docs-verify-grid" style={{ ['--grid-cols-md' as string]: 3 }}>
+                <div className="ui-grid docs-verify-grid" style={{ ['--grid-cols-md' as string]: 2 }}>
                     <Link to="/sigma-aid/" className="ui-panel docs-verify-card">
                         <h3 className="ui-subheading">Local client boundary</h3>
                         <p className="ui-body">The documented clients connect to the sigma-aid daemon through a Unix domain socket.</p>
@@ -504,10 +482,6 @@ export function HomePage() {
                     <Link to="/sigma-aid/providers-and-keys/" className="ui-panel docs-verify-card">
                         <h3 className="ui-subheading">Provider configuration</h3>
                         <p className="ui-body">Review provider and credential configuration before connecting a model account.</p>
-                    </Link>
-                    <Link to="/sigma-ide/" className="ui-panel docs-verify-card">
-                        <h3 className="ui-subheading">Editor deployment</h3>
-                        <p className="ui-body">Review browser and desktop deployment through the documented daemon connection.</p>
                     </Link>
                 </div>
             </section>
@@ -535,7 +509,7 @@ export function HomePage() {
                 <div className="ui-final-cta">
                     <span className="ui-eyebrow">Existing users</span>
                     <h2 className="ui-final-cta-heading">Open the documentation you need.</h2>
-                    <p className="ui-final-cta-body">Installation, licensing, provider configuration and editor deployment are available in the current guides.</p>
+                    <p className="ui-final-cta-body">Installation, licensing and provider configuration are available in the current guides.</p>
                     <div className="ui-row docs-home-actions">
                         <Link className="ui-button docs-final-cta-primary" to="/sigma/">Open SIGMA guides</Link>
                         <a className="ui-button ui-button-secondary" href="https://store-dev.vargalabs.com/">Visit the store</a>

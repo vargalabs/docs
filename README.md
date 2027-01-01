@@ -1,13 +1,13 @@
 # docs.vargalabs.com
 
-Customer documentation for SIGMA by VargaLABS: getting started, licensing, billing, sigma-aid and sigma-ide.
+Customer documentation for SIGMA by VargaLABS: getting started, licensing, billing and sigma-aid.
 
 The site is a static React build (Vite, Tailwind, TypeScript) that uses the same theme as the store.
 Pages are Markdown files under `content/`. It is hosted on GitHub Pages.
 
 ## Add a page
 
-1. Create `content/<section>/<slug>.md`. The section is `sigma`, `sigma-aid` or `sigma-ide`.
+1. Create `content/<section>/<slug>.md`. The section is `sigma` or `sigma-aid`.
 2. Start the file with front matter:
 
    ```

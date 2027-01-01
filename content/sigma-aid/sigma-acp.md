@@ -112,7 +112,7 @@ When an editor passes `stdio`-based MCP server definitions in `mcpServers` durin
 
 When the model invokes an `acp__*` tool during a turn, `sigma-aid` sends a tool execution frame (`kind: 't'`, `op: 'x'`) across the `AF_UNIX` socket to `sigma-acp`. The adapter executes the tool inside the local MCP child process and returns the result payload (`kind: 't'`, `op: '='`) to the daemon so the turn continues seamlessly.
 
-### Dual text-rendering engine (`markdown_renderer.hpp`)
+### Dual text-rendering engine
 
 Because terminal editors often display responses inside plain buffers without a full Markdown engine, `sigma-acp` includes an incremental stream renderer negotiated during `initialize` via `clientCapabilities._meta.sigma.textRendering`:
 

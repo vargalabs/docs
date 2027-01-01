@@ -21,7 +21,7 @@ flowchart LR
 Run `dpkg -i` on the downloaded `.deb` archive using `sudo`:
 
 ```text
-steven@gauss:~$ sudo dpkg -i sigma-aid-v2.1.11.deb 
+$ sudo dpkg -i sigma-aid-v2.1.11.deb 
 Selecting previously unselected package sigma-aid.
 (Reading database ... 738217 files and directories currently installed.)
 Preparing to unpack sigma-aid-v2.1.11.deb ...
@@ -44,11 +44,11 @@ Created symlink /etc/systemd/system/multi-user.target.wants/sigma-aid-recipe.pat
 
 sigma-aid: installed. Finish setup in your browser:
 
- http://127.0.0.1:8742/wizard?token=998e2e0e98449d0d95f4d1694edbd63a134e07cded2958870888b197c1a0be5f
+ http://127.0.0.1:8742/wizard?token=<token>
 
 sigma-aid: the link works on this machine only; from another one, first run
  ssh -L 8742:127.0.0.1:8742 <this-host>
-sigma-aid: opening it in steven's browser
+sigma-aid: opening it in your browser
 ```
 
 | Artifact | Path or account | Purpose |
@@ -133,7 +133,7 @@ The `/usr/bin/sigma-aid` binary also accepts the following administrative flags:
 `sudo apt purge sigma-aid` replays `/var/lib/sigma-aid-root/ledger.ndjson` in reverse order and removes everything the package and wizard created on the machine:
 
 ```text
-steven@gauss:~$ sudo apt purge sigma-aid 
+$ sudo apt purge sigma-aid 
 Reading package lists... Done
 Building dependency tree... Done
 Reading state information... Done
